@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>真耶穌教會復興小區｜百週年尋根之旅</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EE',
+            creamDark: '#F0E8D8',
+            sage: '#4A6B53',
+            sageLight: '#E8F0EA',
+            gold: '#B68D40',
+            goldLight: '#FDF6E7',
+            navy: '#1F3447',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF6EE;
+      color: #1F3447;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tab-active {
+      background-color: #4A6B53;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(74, 107, 83, 0.25);
+    }
+    .check-done {
+      background-color: #E8F0EA !important;
+      border-color: #4A6B53 !important;
+    }
+    .check-done .step-title {
+      text-decoration: line-through;
+      color: #5C7263;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans pb-10">
+  <!-- Main Mobile-First Container -->
+  <div class="max-w-lg mx-auto px-4 pt-5">
+    
+    <!-- Header Banner -->
+    <header class="bg-gradient-to-br from-navy via-[#2A455B] to-sage text-white rounded-3xl p-5 shadow-lg relative overflow-hidden mb-5">
+      <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10"></div>
+      <div class="absolute -left-4 -bottom-8 w-24 h-24 rounded-full bg-gold/20"></div>
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-xs font-medium px-3 py-1 rounded-full mb-2">
+          <span>🌿 真耶穌教會復興小區</span>
+        </div>
+        <h1 class="text-2xl font-bold tracking-wide mb-1">百週年尋根之旅</h1>
+        <p class="text-sm text-white/85 mb-3">慕道者及初信者參訪臺灣總會</p>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-white/90">
+          <span class="bg-black/20 px-2.5 py-1 rounded-lg">📅 2026.12.20（日）</span>
+          <span class="bg-black/20 px-2.5 py-1 rounded-lg">📍 臺灣總會（臺中）</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar Card -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-creamDark mb-5">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-sm font-bold text-navy">📍 行程掌握進度</span>
+        <span id="progressText" class="text-xs font-semibold text-sage">0 / 16 已完成</span>
+      </div>
+      <div class="w-full bg-creamDark rounded-full h-2.5 overflow-hidden">
+        <div id="progressBar" class="bg-sage h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="flex justify-between items-center mt-2">
+        <p class="text-xs text-gray-500">點擊各行程卡片即可勾選記錄進度</p>
+        <button id="resetBtn" type="button" class="text-xs text-gold hover:text-navy font-medium px-2 py-1 rounded-lg transition">
+          重置勾選
+        </button>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="grid grid-cols-4 gap-1.5 bg-white p-1.5 rounded-2xl shadow-sm border border-creamDark mb-5 sticky top-3 z-30">
+      <button type="button" data-tab="outbound" class="tab-btn tab-active py-2.5 px-1 rounded-xl text-xs font-bold transition">
+        去程接駁
+      </button>
+      <button type="button" data-tab="tour" class="tab-btn py-2.5 px-1 rounded-xl text-xs font-bold text-gray-600 hover:bg-cream transition">
+        總會導覽
+      </button>
+      <button type="button" data-tab="return" class="tab-btn py-2.5 px-1 rounded-xl text-xs font-bold text-gray-600 hover:bg-cream transition">
+        回程安排
+      </button>
+      <button type="button" data-tab="info" class="tab-btn py-2.5 px-1 rounded-xl text-xs font-bold text-gray-600 hover:bg-cream transition">
+        注意事項
+      </button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <main id="tabContent" class="space-y-3 mb-7">
+      <!-- Dynamic Content Rendered via JS -->
+    </main>
+
+    <!-- Centennial Exhibition Video Buttons (Simple buttons, no descriptions/titles) -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-creamDark mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <a href="https://youtu.be/Uz2NvtUdHMU?si=YpmNbC01QYBiAivl" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 bg-navy hover:bg-sage text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>影片 1</span>
+        </a>
+        <a href="https://youtu.be/eg-0iilktuU?si=PwLOScu9we4qRz3Q" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 bg-navy hover:bg-sage text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>影片 2</span>
+        </a>
+        <a href="https://youtu.be/_IbrldVzn1g?si=S14REadaJBY2aIgA" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 bg-navy hover:bg-sage text-white font-bold text-sm py-3 px-4 rounded-xl shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>影片 3</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer Emblem -->
+    <footer class="text-center text-xs text-gray-500 space-y-1">
+      <p class="font-bold text-navy tracking-wider">重修牆垣．開展境界</p>
+      <p>1926 — 2026 真耶穌教會臺灣傳教 100 周年</p>
+    </footer>
+  </div>
+
+  <!-- Custom Modal for Reset Confirmation (No alert/confirm) -->
+  <div id="resetModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden items-center justify-center z-50 px-4">
+    <div class="bg-white rounded-2xl p-5 max-w-xs w-full shadow-xl border border-creamDark">
+      <h3 class="text-base font-bold text-navy mb-2">重置行程勾選？</h3>
+      <p class="text-sm text-gray-600 mb-4">確定要清除所有已完成的行程勾選紀錄嗎？</p>
+      <div class="flex gap-2 justify-end">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-creamDark text-navy hover:bg-gray-200 transition">
+          取消
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-sage text-white hover:bg-navy transition">
+          確定重置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Itinerary Data
+    const scheduleData = {
+      outbound: [
+        { id: 'out-1', time: '06:30', badge: '集合站 1', title: '羅浮福音中心', desc: '請提前 10 分鐘抵達集合點，準時發車。' },
+        { id: 'out-2', time: '06:45', badge: '集合站 2', title: '復興台地（復興萊爾富）', desc: '依序上車，由車長確認人數。' },
+        { id: 'out-3', time: '07:00', badge: '集合站 3', title: '大溪國中前紅綠燈人行道', desc: '請留意遊覽車停靠位置，依對號入座。' },
+        { id: 'out-4', time: '07:15', badge: '集合站 4', title: '崎頂稅捐處（員林路）', desc: '上車發放早餐，準時出發前往臺灣總會。' },
+        { id: 'out-5', time: '07:15 - 09:30', badge: '車程', title: '出發前往真耶穌教會臺灣總會', desc: '遊覽車 42 位（保留 3 機動空位）、自駕 20 位。' },
+      ],
+      tour: [
+        { id: 'tour-1', time: '30m', badge: '第一站｜1F 會堂', title: '發手冊/筆、觀看影片', desc: '蓋總章 ★ 認識總會與百週年尋根之旅' },
+        { id: 'tour-2', time: '30m', badge: '第二站｜7F 圖書館', title: '文宣處、教牧處、神學院、行政處', desc: '展區導覽並完成蓋章 ★' },
+        { id: 'tour-3', time: '30m', badge: '第三站｜4F 整層走道', title: '宣道處展區、攝影棚、錄音室', desc: '含「喜信拍照打卡牆」與蓋章 ★' },
+        { id: 'tour-4', time: '15m', badge: '第四站｜3F 東側走道', title: '公益理事會展區', desc: '展區導覽並完成蓋章 ★' },
+        { id: 'tour-5', time: '5m', badge: '第五站｜2F 辦公室門口', title: '財政處展區', desc: '展區導覽並完成蓋章 ★' },
+        { id: 'tour-6', time: '10m', badge: '第六站｜B2 會堂', title: '大合照留念', desc: '全體集合拍攝百週年尋根紀念合照' },
+        { id: 'tour-7', time: '30m', badge: '最後站｜2F 交誼廳', title: '兌換禮品、享用茶點', desc: '全程預計約 2 小時 30 分鐘，視情況彈性調整' },
+      ],
+      return: [
+        { id: 'ret-1', time: '11:30', badge: '啟程', title: '離開臺灣總會', desc: '請再次確認隨身物品與集章手冊。' },
+        { id: 'ret-2', time: '12:30', badge: '午餐', title: '品味餐廳享用愛筵', desc: '地址：363 苗栗縣公館鄉玉泉村 128 縣道' },
+        { id: 'ret-3', time: '13:30 - 15:00', badge: '歸途', title: '國道風情．平安歸途', desc: '車內休息與彼此分享今日參訪心得。' },
+        { id: 'ret-4', time: '15:00', badge: '大溪', title: '抵達大溪（分發餐盒）', desc: '崎頂 → 大溪依序下車，領取平安餐盒。' },
+        { id: 'ret-5', time: '16:00', badge: '終點', title: '預計抵達羅浮福音中心', desc: '復興 → 羅浮平安回家，祝主恩滿溢！' },
+      ]
+    };
+
+    const STORAGE_KEY = 'tjc_fuxing_100th_checked_v1';
+    let checkedItems = {};
+    let currentTab = 'outbound';
+
+    // Load saved state safely
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) checkedItems = JSON.parse(saved);
+    } catch (e) {
+      checkedItems = {};
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedItems));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function getAllIds() {
+      return [
+        ...scheduleData.outbound.map(i => i.id),
+        ...scheduleData.tour.map(i => i.id),
+        ...scheduleData.return.map(i => i.id),
+      ];
+    }
+
+    function updateProgress() {
+      const allIds = getAllIds();
+      const doneCount = allIds.filter(id => Boolean(checkedItems[id])).length;
+      const pct = Math.round((doneCount / allIds.length) * 100);
+      document.getElementById('progressText').textContent = `${doneCount} / ${allIds.length} 已完成`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function toggleItem(id) {
+      checkedItems[id] = !checkedItems[id];
+      saveState();
+      updateProgress();
+      renderTab(currentTab);
+    }
+
+    function renderChecklist(items) {
+      return items.map(item => {
+        const isDone = Boolean(checkedItems[item.id]);
+        return `
+          <button type="button" data-item-id="${item.id}"
+            class="item-card w-full text-left bg-white rounded-2xl p-4 border-2 ${isDone ? 'check-done' : 'border-transparent shadow-sm'} transition active:scale-[0.99] flex items-start gap-3">
+            <div class="mt-0.5 w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition ${isDone ? 'bg-sage border-sage text-white' : 'border-gray-300 bg-white'}">
+              ${isDone ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-xs font-bold bg-goldLight text-gold px-2 py-0.5 rounded-md">${item.badge}</span>
+                <span class="text-xs font-semibold text-gray-500">🕒 ${item.time}</span>
+              </div>
+              <h3 class="step-title text-base font-bold text-navy leading-snug">${item.title}</h3>
+              <p class="text-xs text-gray-600 mt-1 leading-relaxed">${item.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderInfoTab() {
+      return `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-creamDark space-y-3">
+          <h2 class="text-base font-bold text-navy flex items-center gap-2">👥 領隊與車長資訊</h2>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-sageLight rounded-xl p-2.5">
+              <div class="text-[11px] text-gray-500">領隊</div>
+              <div class="text-sm font-bold text-navy mt-0.5">陳木群傳道</div>
+            </div>
+            <div class="bg-sageLight rounded-xl p-2.5">
+              <div class="text-[11px] text-gray-500">車長</div>
+              <div class="text-sm font-bold text-navy mt-0.5">林新賜</div>
+            </div>
+            <div class="bg-sageLight rounded-xl p-2.5">
+              <div class="text-[11px] text-gray-500">副車長</div>
+              <div class="text-sm font-bold text-navy mt-0.5">王鴻志</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-creamDark space-y-2.5">
+          <h2 class="text-base font-bold text-navy flex items-center gap-2">🚌 遊覽車同教會分區</h2>
+          <p class="text-xs text-gray-500">同教會已集中於同一側不拆開，請依座號對號入座（共 42 位，保留 3 機動空位）。</p>
+          <ul class="text-sm text-navy space-y-1.5">
+            <li class="flex justify-between bg-cream px-3 py-2 rounded-xl"><span class="font-bold">第 1 排（領隊/車長）</span><span class="text-xs text-gray-600">座 01–03</span></li>
+            <li class="flex justify-between bg-cream px-3 py-2 rounded-xl"><span class="font-bold">左側：義盛、復興、大灣</span><span class="text-xs text-gray-600">第 2–10 排左側</span></li>
+            <li class="flex justify-between bg-cream px-3 py-2 rounded-xl"><span class="font-bold">右側：崎頂、八德、上巴陵</span><span class="text-xs text-gray-600">第 2–10 排右側＋車尾</span></li>
+          </ul>
+          <p class="text-xs text-gold font-medium pt-1">※ 自駕人員共 20 位（雪霧鬧 8、八德 4、大溪 4、工作小組 2、傳道 2）</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-creamDark space-y-2">
+          <h2 class="text-base font-bold text-navy flex items-center gap-2">📌 貼心提醒</h2>
+          <ul class="text-xs text-gray-700 space-y-1.5 list-disc list-inside leading-relaxed">
+            <li>去程請提前 <strong>10 分鐘</strong> 抵達各集合點，準時發車。</li>
+            <li>上車後請確認隨身證件、個人藥品、水壺與雨具。</li>
+            <li>總會導覽有<strong>集章活動</strong>，完成後可於 2F 交誼廳兌換禮品與茶點。</li>
+            <li>回程依序下車站點：<strong>崎頂 → 大溪（分發餐盒）→ 復興 → 羅浮</strong>。</li>
+            <li>參訪與車程時間得視當日交通狀況彈性調整，請留意車長廣播。</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-gray-600');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-gray-600');
+        }
+      });
+
+      const container = document.getElementById('tabContent');
+      if (tab === 'info') {
+        container.innerHTML = renderInfoTab();
+      } else {
+        container.innerHTML = renderChecklist(scheduleData[tab]);
+        container.querySelectorAll('.item-card').forEach(card => {
+          card.addEventListener('click', () => toggleItem(card.dataset.itemId));
+        });
+      }
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderTab(btn.dataset.tab));
+    });
+
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      checkedItems = {};
+      saveState();
+      updateProgress();
+      renderTab(currentTab);
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+
+    // Initial Render
+    updateProgress();
+    renderTab('outbound');
+  </script>
+</body>
+</html>
